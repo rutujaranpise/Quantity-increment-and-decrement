@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .body {
+            background-color: rgb(137, 91, 91);
+            display: flex;
+            flex-wrap: wrap;
+              justify-content: center;
+              align-items: center;
+        }
+
+        .container {
+            border: 1px solid black;
+            display: block;
+
+            justify-content: center;
+            align-items: center;
+            width: 300px;
+            border-radius: 20px;
+            background-color: aliceblue;
+        }
+
+        .heading {
+
+            text-align: center;
+
+            margin: 20px auto;
+
+        }
+
+        .shoues-img {
+        
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: auto;
+            width: 300px;
+            border-radius: 20px;
+        }
+
+        .text {
+            padding-left:  10px;
+        } 
+
+        .quantity {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1px auto;
+
+        }
+        .qt-p{
+        margin: 20px;
+        margin-bottom: 20px;
+        font-size: 40px;
+        }
+        .add-to-card{
+        margin-bottom: 10px;
+        background-color: brown;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 10px;
+
+        }
+    </style>
+</head>
+
+<body class="body">
+    <div class="container">
+
+        <img src="./img/shoues.jpeg" alt=" dice-roller" class="shoues-img" id="shoues-img">
+        <h1 class="heading"> Formal Shoues</h1>
+        <p class="text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga enim a placeat repudiandae hic?
+          
+            ratione beatae? Saepe perferendis eos quam debitis architecto?</p>
+
+        <h4 class="text">Price = $50/- </h4>
+        <div class="quantity">
+            <img src="./img/minus.png" height="40px" class="minus" onclick="decrement()">
+
+            <span class="qt-p" id="qt-p" >0</span>
+            <img src="./img/plus-sign.png" height="40px" class="plus"  onclick="increment()">
+        </div>
+        <button class="quantity add-to-card">Add To card</button>
+    </div>
+
+    <script>
+    const quantity=document.getElementById("qt-p");
+
+    function increment(){
+    let quantitytxt=parseInt(quantity.innerText);
+    quantity.innerText= ++ quantitytxt;
+   }
+
+    function decrement(){
+     
+    let quantitytxt=parseInt(quantity.innerText);
+       if(quantity.innerText>1){
+
+  quantity.innerText=  --quantitytxt;
+       }
+  
+   }
+
+    </script>
+</body>
+
+</html>
